@@ -1,0 +1,63 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1f2937, #111827);
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    font-size: 48px;
+    margin: 20px 0;
+}
+
+.legend {
+    margin-bottom: 20px;
+}
+
+/* Grid that always fits viewport and keeps squares */
+.grid {
+    display: grid;
+    gap: 15px;
+    padding: 10px 20px;
+    height: calc(100vh - 120px); /* header + legend space */
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-auto-rows: 1fr;
+}
+
+.person {
+    background: #1e293b;
+    border-radius: 20px;
+    border: 6px solid #22c55e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    aspect-ratio: 1 / 1; /* keeps square */
+    overflow: hidden;
+}
+
+.person:hover {
+    transform: scale(1.05);
+}
+
+.person img {
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.present { border-color: #22c55e; }
+.absent { border-color: #ef4444; }
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Admin Panel</h1>
+
+<div id="login">
+    <input type="text" id="username" placeholder="Username"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="adminArea" style="display:none;">
+
+    <h2>Add User</h2>
+
+    <input type="text" id="newName" placeholder="Full Name"><br><br>
+    <input type="file" id="newPhoto" accept="image/*"><br><br>
+
+    <button onclick="addUser()">Add User</button>
+
+    <h2>Existing Users</h2>
+    <div id="userList"></div>
+
+</div>
+
+<script>
+
+let users = [];
+
+function login() {
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+
+    if(user === "Admin" && pass === "1234") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("adminArea").style.display = "block";
+        loadUsers();
+    } else {
+        alert("Wrong credentials");
+    }
+}
+
+function loadUsers() {
+    users = JSON.parse(localStorage.getItem("users")) || [];
+
+    const list = document.getElementById("userList");
+    list.innerHTML = "";
+
+    users.forEach((user, index) => {
+        const div = document.createElement("div");
+        div.innerHTML = `
+            ${user.name}
+            <button onclick="removeUser(${index})">Remove</button>
+        `;
+        list.appendChild(div);
+    });
+}
+
+function addUser() {
+    const name = document.getElementById("newName").value;
+    const photoInput = document.getElementById("newPhoto");
+
+    if (!name || !photoInput.files[0]) {
+        alert("Please enter name and photo");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        users.push({
+            name: name,
+            photo: e.target.result,
+            status: "absent"
+        });
+
+        localStorage.setItem("users", JSON.stringify(users));
+
+        document.getElementById("newName").value = "";
+        photoInput.value = "";
+
+        loadUsers();
+    };
+
+    reader.readAsDataURL(photoInput.files[0]);
+}
+
+function removeUser(index) {
+    users.splice(index, 1);
+    localStorage.setItem("users", JSON.stringify(users));
+    loadUsers();
+}
+
+</script>
+
+</body>
+</html>

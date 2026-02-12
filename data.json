@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Amalie Lyhne",
+      "photo": "photos/amalie.jpg",
+      "status": "present"
+    },
+    {
+      "id": "2",
+      "name": "Balder Mørk Andersen",
+      "photo": "photos/balder.jpg",
+      "status": "absent"
+    }
+  ]
+}
